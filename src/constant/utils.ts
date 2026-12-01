@@ -111,12 +111,12 @@ export const PORTOFOLIOS = [
 ];
 
 export const EXPERIENCES = [
-  {
-    company: "PT Dinamika Megatama Citra",
-    position: [
-      { job: "Programmer", date: "Aug 2025 - Present" },
-    ],
-  },
+  // {
+  //   company: "PT Dinamika Megatama Citra",
+  //   position: [
+  //     { job: "Programmer", date: "Aug 2025 - Present" },
+  //   ],
+  // },
   {
     company: "PT Aksamedia Mulia Digital",
     position: [
