@@ -1,275 +1,78 @@
 import { FunctionComponent } from "react";
 import { ACHIEVEMENTS } from "@/constant/utils";
 
+const getResult = (title: string) => {
+  if (/1st place/i.test(title)) return "1st Place";
+  if (/finalis/i.test(title)) return "Finalist";
+  if (/funded/i.test(title)) return "Funded";
+  if (/intern/i.test(title)) return "Internship";
+  if (/participant/i.test(title)) return "Participant";
+  return null;
+};
+
+const years = [...new Set(ACHIEVEMENTS.map((a) => a.year))].sort(
+  (a, b) => b - a,
+);
+
 const AchievementSection: FunctionComponent = () => (
   <>
-    <section
-      className="achievement max-w-7xl mx-auto min-h-screen mb-24"
-      id="achievement"
-    >
-      <div className="mx-auto mb-20 text-center">
+    <section className="max-w-2xl mx-auto mb-20 px-4" id="achievement">
+      <div className="mx-auto mb-10 text-center">
         <h1 className="text-5xl font-bold">
           Achieve<span className="font-serif italic ">ment</span>
         </h1>
       </div>
-      <div className="justify-center rounded-2xl mx-4">
-        <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
-          {ACHIEVEMENTS.map((achievement, index) => (
-            <li key={index}>
-              <hr className={index == 0 ? "hidden" : "display"} />
-              <div className="timeline-middle">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  className="h-5 w-5"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </div>
-              <div
-                className={
-                  index % 2 === 0
-                    ? "timeline-start mb-10 md:text-end"
-                    : "timeline-end md:mb-10 "
-                }
-              >
-                <time className="font-mono italic">{achievement.year}</time>
-                <div className="text-lg font-bold">{achievement.title}</div>
-                {achievement.description}
-              </div>
-              <hr
-                className={
-                  index === ACHIEVEMENTS.length - 1 ? "hidden" : "display"
-                }
-              />
-            </li>
-          ))}
-        </ul>
-        {/* <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-start mb-10 md:text-end">
-              <time className="font-mono italic">2023</time>
-              <div className="text-lg font-bold">
-                Intern MSIB Batch 7 at Aksamedia – Kemdikbud
-              </div>
-              Joined PT Aksamedia Mulia Digital as a Fullstack Developer through
-              the MSIB Batch 7 program, competing with students from all over
-              Indonesia. Gained valuable experience working on both frontend and
-              backend development.
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-start mb-10 md:text-end">
-              <time className="font-mono italic">2023</time>
-              <div className="text-lg font-bold">
-                Funded by Creative Student Program – Innovative Work
-                (Puspresnas)
-              </div>
-              Got funding for the Creative Student Program with the project
-              "Energy Efficiency Monitoring System for Electric Motorcycles." I
-              helped by designing the UI and managing the social media.
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-end md:mb-10">
-              <time className="font-mono italic">2023</time>
-              <div className="text-lg font-bold">
-                Finalist in Indonesia Flying Robot Contest – Ground Control
-                Station
-              </div>
-              Became a finalist in the Indonesia Flying Robot Contest,
-              specifically in the Technology Development Ground Control Station
-              category. I contributed by creating a smart website and a
-              real-time monitoring system for the project.
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-start mb-10 md:text-end">
-              <time className="font-mono italic">2023</time>
-              <div className="text-lg font-bold">
-                Finalist Networking Competition - IONIC
-              </div>
-              Competed as a finalist in the Networking Competition – IONIC,
-              hosted by Politeknik Elektronika Negeri Surabaya, at the
-              university student level, showcasing skills in networking and
-              technology.
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-end md:mb-10">
-              <time className="font-mono italic">2023</time>
-              <div className="text-lg font-bold">
-                1st Place in Tampilan Website – Polytechnic Creative Festival
-              </div>
-              Won 1st place in the Website Design category at the Polytechnic
-              Creative Festival, organized by the Student Coordinating Board of
-              Polytechnic Institutions across Indonesia.
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-start mb-10 md:text-end">
-              <time className="font-mono italic">2022</time>
-              <div className="text-lg font-bold">
-                1st Place Networking Competition - Aitif 8.3
-              </div>
-              Won 1st place Networking Competition between Computer and Network
-              Engineering Vocational Schools. National level. Event by Institute
-              Teknologi & Bisnis Asia Malang
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-end md:mb-10">
-              <time className="font-mono italic">2022</time>
-              <div className="text-lg font-bold">
-                Participant at Olimpyc Skills IT Network System Admin
-              </div>
-              Ranking 6 of 51 participant Olimpyc Skills IT Network System
-              Administration. Wilayah Kerja 3 Jawa Timur level
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
-            <div className="timeline-start mb-10 md:text-end">
-              <time className="font-mono italic">2020</time>
-              <div className="text-lg font-bold">
-                Finalis at Olimpiade Jaringan Mikrotik - APJII
-              </div>
-              Best of 15 Networking Olympiad between Computer and Network
-              Engineering Vocational Schools. National level
-            </div>
-          </li>
-        </ul> */}
+
+      <div className="space-y-10">
+        {years.map((year) => (
+          <div key={year}>
+            <h2 className="font-mono italic text-4xl font-light tracking-tight opacity-40">
+              {year}
+            </h2>
+
+            <ul className="mt-3 divide-y divide-base-content/10 border-t border-base-content/10">
+              {ACHIEVEMENTS.filter((a) => a.year === year).map((a) => {
+                const result = getResult(a.title);
+                const winner = result === "1st Place";
+                const description = a.description.replace(/\s+/g, " ").trim();
+
+                return (
+                  <li key={a.title} className="py-5">
+                    {result && (
+                      <p
+                        className={`mb-1.5 flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.18em] ${
+                          winner ? "" : "opacity-50"
+                        }`}
+                      >
+                        {winner && (
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                            className="h-3.5 w-3.5"
+                          >
+                            <path d="M5 2a1 1 0 00-1 1v1H2.5a.5.5 0 00-.5.5C2 8 3.5 9.5 5.2 9.9A5 5 0 009 12.9V15H7a1 1 0 000 2h6a1 1 0 000-2h-2v-2.1a5 5 0 003.8-3C16.5 9.5 18 8 18 4.5a.5.5 0 00-.5-.5H16V3a1 1 0 00-1-1H5zm-1.9 3H4v2.9C3.4 7.3 3.1 6.3 3.1 5zM16 7.9V5h.9c0 1.3-.3 2.3-.9 2.9z" />
+                          </svg>
+                        )}
+                        {result}
+                      </p>
+                    )}
+                    <h3
+                      className={`font-semibold leading-snug tracking-tight ${
+                        winner ? "text-2xl" : "text-xl"
+                      }`}
+                    >
+                      {a.title.trim()}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed opacity-60">
+                      {description}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   </>
