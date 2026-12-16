@@ -2,6 +2,7 @@ import { FunctionComponent } from "react";
 import HeroSection from "../sections/HeroSection";
 import ExperienceSection from "../sections/ExperienceSection";
 import PortofolioSection from "../sections/PortfolioSection";
+import SkillsSection from "../sections/SkillsSection";
 import AchievementSection from "../sections/AchievementSection";
 // import CounterSection from "../sections/CounterSection";
 // import CategorySection from "../sections/CategorySection";
@@ -10,6 +11,7 @@ import AchievementSection from "../sections/AchievementSection";
 // import CourseSection from "../sections/CourseSection";
 // import TestimoniSection from "../sections/TestimoniSection";
 // import SubscribeSection from "../sections/SubscribeSection";
+import ContactSection from "../sections/ContactSection";
 import FooterSection from "../sections/FooterSection";
 
 const LandingHome: FunctionComponent = () => {
@@ -19,6 +21,7 @@ const LandingHome: FunctionComponent = () => {
       <ExperienceSection />
       <AchievementSection />
       <PortofolioSection />
+      <SkillsSection />
       {/* <CounterSection /> */}
       {/* <ServiceSection /> */}
       {/* <AboutSection /> */}
@@ -28,6 +31,7 @@ const LandingHome: FunctionComponent = () => {
       {/* <TestimoniSection /> */}
       {/* <SubscribeSection /> */}
 
+      <ContactSection />
       <FooterSection />
     </>
   );
