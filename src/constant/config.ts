@@ -7,8 +7,6 @@ export const APP_NAME = appEnv.VITE_APP_NAME ?? "Kurniawan Try Yudha";
 
 /** CONTACT */
 export const CONTACT_EMAIL = appEnv.VITE_CONTACT_EMAIL;
-/** Nomor WhatsApp format internasional tanpa tanda +, mis. 62812xxxxxxx */
-export const CONTACT_WHATSAPP = appEnv.VITE_CONTACT_WHATSAPP;
 
 /** LOGGING */
 export const SENTRY_DSN = appEnv.VITE_SENTRY_DSN;
@@ -18,7 +16,6 @@ const config = {
   APP_URL,
   APP_NAME,
   CONTACT_EMAIL,
-  CONTACT_WHATSAPP,
   SENTRY_DSN,
 };
 

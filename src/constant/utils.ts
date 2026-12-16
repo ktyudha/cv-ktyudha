@@ -425,8 +425,6 @@ export const PROFILE = {
   name: "Kurniawan Try Yudha",
   location: "Surabaya, Indonesia",
   email: "ktyoedha@gmail.com",
-  phone: "+62 858-4825-0548",
-  whatsapp: "6285848250548",
   linktree: "https://linktr.ee/ktyudha",
   school: "Politeknik Elektronika Negeri Surabaya",
   major: "Telecommunication Engineering",
