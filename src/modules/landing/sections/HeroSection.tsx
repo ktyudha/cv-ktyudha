@@ -27,16 +27,6 @@ const CONTACTS = [
     ),
   },
   {
-    label: "WhatsApp",
-    value: PROFILE.phone,
-    href: `https://wa.me/${PROFILE.whatsapp}`,
-    icon: (
-      <svg {...iconProps}>
-        <path d="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z" />
-      </svg>
-    ),
-  },
-  {
     label: "More of my work",
     value: "linktr.ee/ktyudha",
     href: PROFILE.linktree,
