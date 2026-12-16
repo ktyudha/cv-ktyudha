@@ -49,11 +49,7 @@ const CONTACTS = [
   },
 ];
 
-const ROLES = [
-  "Full Stack Developer",
-  "Network Engineer",
-  "Visual Storyteller",
-];
+const ROLES = ["Full Stack Developer", "Network Engineer"];
 
 const useTypewriter = (words: string[]) => {
   const [index, setIndex] = useState(0);
@@ -220,11 +216,18 @@ const HeroSection: FunctionComponent = () => {
                       </div>
                     ) : (
                       e.gpa && (
-                        <p className="mt-3 text-sm">
-                          <span className="opacity-60">GPA </span>
-                          <span className="text-lg font-bold">{e.gpa}</span>
-                          <span className="opacity-50"> / 4.0</span>
-                        </p>
+                        <div className="mt-3 space-y-1.5">
+                          <p className="text-sm">
+                            <span className="opacity-60">GPA </span>
+                            <span className="text-lg font-bold">{e.gpa}</span>
+                            <span className="opacity-50"> / 4.0</span>
+                          </p>
+                          {e.honors && (
+                            <span className="badge badge-neutral badge-sm">
+                              {e.honors}
+                            </span>
+                          )}
+                        </div>
                       )
                     )}
                   </li>

@@ -11,9 +11,16 @@ const ExperienceSection: FunctionComponent = () => (
       <ul className="divide-y divide-base-content/10 border-y border-base-content/10">
         {EXPERIENCES.map((experience) => (
           <li key={experience.company} className="py-5">
-            <h2 className="text-xl font-semibold leading-snug tracking-tight">
-              {experience.company}
-            </h2>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <h2 className="text-xl font-semibold leading-snug tracking-tight">
+                {experience.company}
+              </h2>
+              {experience.mode && (
+                <span className="badge badge-outline badge-sm opacity-70">
+                  {experience.mode}
+                </span>
+              )}
+            </div>
 
             <ul className="mt-3 space-y-2">
               {[...experience.position].reverse().map((pos) => {

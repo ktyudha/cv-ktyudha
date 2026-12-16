@@ -21,10 +21,8 @@ const PortfolioSection: FunctionComponent = () => {
   return (
     <>
       <section className="max-w-7xl mx-auto pb-32" id="portfolio">
-        <div className="mx-auto mb-20 text-center">
-          <h1 className="text-5xl font-bold">
-            <span className="text-3xl  font-serif ">My</span> Portfolio
-          </h1>
+        <div className="mx-auto mb-10 text-center">
+          <h1 className="text-5xl font-bold">Portfolio</h1>
         </div>
         <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 lg:mx-auto justify-center lg:gap-10 gap-5 px-4">
           {PORTOFOLIOS.map((portfolio, index) => (

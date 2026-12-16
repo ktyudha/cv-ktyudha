@@ -175,15 +175,19 @@ export const PORTOFOLIOS: Portfolio[] = [
   },
 ];
 
-export const EXPERIENCES = [
-  // {
-  //   company: "PT Dinamika Megatama Citra",
-  //   position: [
-  //     { job: "Programmer", date: "Aug 2025 - Present" },
-  //   ],
-  // },
+export const EXPERIENCES: {
+  company: string;
+  mode?: "Remote" | "Onsite";
+  position: { job: string; date: string }[];
+}[] = [
+  {
+    company: "PT Dinamika Megatama Citra",
+    mode: "Onsite",
+    position: [{ job: "Programmer", date: "Aug 2025 - Present" }],
+  },
   {
     company: "PT Aksamedia Mulia Digital",
+    mode: "Remote",
     position: [
       { job: "Backend - Web Developer", date: "Feb 2024" },
       { job: "Fullstack - Web Developer", date: "Aug 2024 - Present" },
@@ -434,6 +438,7 @@ export const PROFILE = {
       from: "2022",
       to: "2025",
       gpa: "3.69" as string | null,
+      honors: "Cum Laude" as string | null,
       status: null as string | null,
       progress: null as number | null,
     },
@@ -443,6 +448,7 @@ export const PROFILE = {
       from: "2025",
       to: null as string | null,
       gpa: null as string | null,
+      honors: null as string | null,
       status: "Final semester" as string | null,
       /** Persentase progres studi (0-100), hanya untuk yang belum selesai */
       progress: 95 as number | null,
